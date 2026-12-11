@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f0f14">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>Pide tu canción · Pasarela Musical</title>
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="wrap">
+    <header class="topbar">
+      <div class="brand"><span class="logo" id="logo"></span><span>Pide tu canción</span></div>
+      <button class="btn sm ghost" id="name-btn" type="button" aria-label="Cambiar tu nombre"></button>
+    </header>
+
+    <div id="notice" class="notice hidden" role="alert"></div>
+
+    <section class="card" aria-labelledby="now-title">
+      <h2 id="now-title"><span>Sonando ahora</span><span id="requested-by"></span></h2>
+      <div id="now"></div>
+      <div id="skip-row" class="row between hidden" style="margin-top:14px">
+        <span class="small muted" id="skip-text"></span>
+        <button class="btn sm" id="skip-btn" type="button">Votar para saltar</button>
+      </div>
+    </section>
+
+    <div class="search">
+      <div class="search-box">
+        <span id="search-icon"></span>
+        <input id="q" class="field" type="search" placeholder="Busca una canción o artista" autocomplete="off" autocapitalize="off" enterkeyhint="search" aria-label="Buscar canciones">
+        <button class="clear hidden" id="clear" type="button" aria-label="Borrar búsqueda">×</button>
+      </div>
+    </div>
+
+    <section class="card hidden" id="results-card" aria-labelledby="results-title">
+      <h2 id="results-title"><span>Resultados</span><span id="mine-count"></span></h2>
+      <ul class="list" id="results"></ul>
+    </section>
+
+    <section class="card hidden" id="upnext-card" aria-labelledby="upnext-title">
+      <h2 id="upnext-title">A punto de sonar</h2>
+      <ul class="list" id="upnext"></ul>
+    </section>
+
+    <section class="card" aria-labelledby="queue-title">
+      <h2 id="queue-title"><span>Peticiones</span><span class="small" style="text-transform:none;letter-spacing:0">Vota para subirlas</span></h2>
+      <ul class="list" id="queue"></ul>
+    </section>
+
+    <section class="card hidden" id="history-card" aria-labelledby="history-title">
+      <h2 id="history-title">Ya sonaron</h2>
+      <ul class="list" id="history"></ul>
+    </section>
+  </main>
+  <script type="module" src="/guest.js"></script>
+</body>
+</html>

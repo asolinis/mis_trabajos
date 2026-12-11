@@ -1,0 +1,19 @@
+{
+  "name": "pasarela-musical",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Cola de peticiones de Spotify por QR: los invitados piden canciones desde el navegador, sin instalar nada.",
+  "type": "module",
+  "main": "server.js",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server.js",
+    "demo": "MOCK_SPOTIFY=1 HOST_PIN=1234 node server.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "qrcode": "^1.5.4"
+  }
+}

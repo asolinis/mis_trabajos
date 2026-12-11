@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f0f14">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>Panel del anfitrión · Pasarela Musical</title>
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="wrap wide">
+    <header class="topbar">
+      <div class="brand"><span class="logo" id="logo"></span><span>Pasarela Musical</span></div>
+      <span id="mode-badge"></span>
+    </header>
+
+    <!-- 1. PIN -->
+    <section id="login" class="card hidden" style="max-width:420px;margin:10vh auto">
+      <h2>Panel del anfitrión</h2>
+      <form id="login-form">
+        <p class="muted small" style="margin-top:0">Escribe el PIN que aparece al arrancar el servidor (o el que pusiste en <code>HOST_PIN</code>).</p>
+        <input id="pin" class="field pin-input" inputmode="numeric" autocomplete="one-time-code" placeholder="PIN" aria-label="PIN del anfitrión" required>
+        <button class="btn primary block" style="margin-top:12px" type="submit">Entrar</button>
+      </form>
+    </section>
+
+    <!-- 2. Conectar Spotify -->
+    <section id="connect" class="card hidden" style="max-width:520px;margin:6vh auto">
+      <h2>Conecta tu Spotify</h2>
+      <ol class="steps">
+        <li>Conecta <strong>este móvil</strong> al equipo de sonido por el jack.</li>
+        <li>Pulsa el botón y entra con tu cuenta de <strong>Spotify Premium</strong>.</li>
+        <li>Abre la app de Spotify en este móvil y pon cualquier lista: será el fondo musical.</li>
+        <li>Deja el QR a la vista. Las peticiones de los invitados se irán intercalando.</li>
+      </ol>
+      <a class="btn primary block" style="margin-top:16px" href="/auth/login">Conectar con Spotify</a>
+    </section>
+
+    <!-- 3. Panel -->
+    <div id="panel" class="grid hidden">
+      <aside class="side">
+        <section class="card center">
+          <h2><span>Escanea para pedir</span><button class="icon-btn" id="stage-btn" type="button" aria-label="Mostrar QR a pantalla completa" title="Pantalla completa"></button></h2>
+          <div class="qr"><img id="qr" alt="Código QR para que los invitados pidan canciones"></div>
+          <p class="code" id="code" style="margin:12px 0 4px"></p>
+          <div class="url-box" id="url"></div>
+          <div class="row" style="justify-content:center;margin-top:12px">
+            <button class="btn sm" id="copy-btn" type="button">Copiar enlace</button>
+            <button class="btn sm" id="share-btn" type="button">Compartir</button>
+            <button class="btn sm ghost" id="code-btn" type="button">Nuevo código</button>
+          </div>
+        </section>
+
+        <section class="card" id="settings-card">
+          <h2>Ajustes</h2>
+          <div class="setting">
+            <label for="max-out">Peticiones por invitado<span class="hint">Pendientes a la vez (0 = sin límite)</span></label>
+            <div class="stepper">
+              <button class="icon-btn" type="button" data-step="maxPerGuest" data-delta="-1" aria-label="Menos">−</button>
+              <output id="max-out">3</output>
+              <button class="icon-btn" type="button" data-step="maxPerGuest" data-delta="1" aria-label="Más">+</button>
+            </div>
+          </div>
+          <div class="setting">
+            <label for="skip-out">Votos para saltar<span class="hint">0 = los invitados no pueden saltar</span></label>
+            <div class="stepper">
+              <button class="icon-btn" type="button" data-step="skipVotesNeeded" data-delta="-1" aria-label="Menos">−</button>
+              <output id="skip-out">0</output>
+              <button class="icon-btn" type="button" data-step="skipVotesNeeded" data-delta="1" aria-label="Más">+</button>
+            </div>
+          </div>
+          <div class="setting">
+            <label for="paused">Pausar peticiones<span class="hint">Nadie puede pedir hasta que lo quites</span></label>
+            <span class="switch"><input type="checkbox" id="paused" role="switch"><span></span></span>
+          </div>
+          <div class="setting">
+            <label for="wake">Pantalla siempre encendida<span class="hint">Evita que el móvil se bloquee</span></label>
+            <span class="switch"><input type="checkbox" id="wake" role="switch"><span></span></span>
+          </div>
+          <div class="row" style="margin-top:12px">
+            <button class="btn sm ghost danger" id="clear-btn" type="button">Vaciar peticiones</button>
+            <button class="btn sm ghost" id="logout-btn" type="button">Desconectar Spotify</button>
+          </div>
+        </section>
+      </aside>
+
+      <div>
+        <div id="status" class="notice hidden" role="alert"></div>
+
+        <section class="card">
+          <h2><span>Sonando ahora</span><span id="device" class="small device"></span></h2>
+          <div id="now"></div>
+          <div class="controls">
+            <button class="icon-btn big primary" id="playpause" type="button" aria-label="Reproducir o pausar"></button>
+            <button class="icon-btn big" id="next" type="button" aria-label="Siguiente canción"></button>
+          </div>
+        </section>
+
+        <section class="card" id="upnext-card">
+          <h2>Ya en la cola de Spotify</h2>
+          <ul class="list" id="upnext"></ul>
+        </section>
+
+        <section class="card">
+          <h2><span>Peticiones de los invitados</span><span id="req-count"></span></h2>
+          <p class="small muted" style="margin-top:-4px">La más votada se manda a Spotify unos segundos antes de que acabe la canción actual. Con <strong>Enviar ya</strong> la mandas al momento.</p>
+          <ul class="list" id="requests"></ul>
+        </section>
+
+        <section class="card hidden" id="history-card">
+          <h2>Ya sonaron</h2>
+          <ul class="list" id="history"></ul>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- QR a pantalla completa -->
+  <div class="stage hidden" id="stage" role="dialog" aria-modal="true" aria-label="Código QR a pantalla completa">
+    <button class="icon-btn close" id="stage-close" type="button" aria-label="Cerrar"></button>
+    <h1>Escanea y pide tu canción</h1>
+    <div class="qr"><img id="stage-qr" alt="Código QR para pedir canciones"></div>
+    <p class="muted" style="margin:0">Sin apps ni registro · Vota las que más te gusten</p>
+    <div class="now-mini" id="stage-now"></div>
+  </div>
+
+  <script type="module" src="/host.js"></script>
+</body>
+</html>
