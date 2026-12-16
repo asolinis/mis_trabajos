@@ -116,15 +116,26 @@ No incluye sonido ni luces. 7 h de servicio desde la comida, con 4 en barra libr
 ## 9. Reglas para calcular un presupuesto
 
 1. **IVA**: los precios no lo incluyen. Total = base + 21 %.
-2. **Desplazamiento**: 100 km de ida incluidos. A partir de ahí, 0,32 €/km (el FAQ dice "a partir de 100 km (solo ida)").
+2. **Desplazamiento** (criterio del usuario, sustituye al del dossier): se cuentan los km de **ida y vuelta**, se restan siempre **100 km** y el resto se cobra a **0,32 €/km**.
+   Fórmula: `max(0, km_ida × 2 − 100) × 0,32 €`. Ejemplo: 80 km de ida son 160 km en total; 160 − 100 = 60 km × 0,32 = 19,20 €.
 3. **Horas de servicio en bodas**: la primera parte dura 3 h si se empieza en la comida, 4 h desde el aperitivo y 5 h desde la ceremonia. Después vienen 4 h de barra libre. Las horas cuentan desde la hora fijada en el contrato, aunque el evento se retrase.
 4. **Hora extra**: 120 € con DJ y equipo en bodas, 80 € en comuniones y cumpleaños, 80 € con DJ sin equipo. Los primeros 30 minutos de exceso son cortesía; si se pasa de ahí, se cobra la hora entera. Cada servicio indica su propia hora extra (fotomatón 100 €, palomitas y algodón 80 €).
 5. **Con grupo o actuación en directo**: el tiempo de barra libre se reparte entre el grupo y el DJ, y sigue corriendo aunque el DJ no pinche.
+5b. **Más de 300 personas**: se aplica siempre el **montaje Pro 1 (+500 €)**.
 6. **Fotomatón**: 420 € si va solo, 380 € combinado.
 7. **Rincón del Recuerdo**: gratis en los packs que llevan fotomatón.
 8. **Palomitas y demás sin pack musical**: +100 €.
 9. **Señal**: normalmente entre 50 y 100 € (se indica en el presupuesto), por Bizum o transferencia. La reserva queda confirmada al recibir el justificante.
 10. **Resto del pago**: en los días previos, como muy tarde el día antes. El día del evento solo puede quedar pendiente hasta un 20 % del total. Se paga en efectivo, por Bizum o por transferencia.
+
+## 9b. Formato del presupuesto
+
+Cada presupuesto lleva:
+1. **Datos del evento**: tipo, fecha, lugar, invitados, km de ida y horario (desde dónde empieza el servicio).
+2. **Desglose por paquete o servicio**: una línea con el nombre y el precio, y debajo **todo lo que incluye** (zonas de sonido, montaje, horas, DJ o animador, regalos…).
+3. **Suplementos y extras**: cada uno en su línea con su precio (montaje Pro, zonas extra, horas extra, desplazamiento con el cálculo a la vista…).
+4. **Totales**: base imponible, IVA al 21 % y **total con IVA**. Además, la señal (50–100 €) y lo que queda por pagar.
+5. **Supuestos**: si he supuesto algún dato, lo indico al final.
 
 ## 10. Condiciones (FAQ del dossier)
 
@@ -142,7 +153,6 @@ No incluye sonido ni luces. 7 h de servicio desde la comida, con 4 en barra libr
 
 ## 11. Puntos que el dossier no aclara (preguntar o confirmar)
 
-- El dossier dice "0,32 €/km" sin especificar si se cobran solo los km de ida o ida y vuelta. Por defecto, se cuentan los km de ida a partir de 100.
 - La hora extra del pack de cumpleaños y comuniones es de 80 € (aunque la tabla de extras dice 120 €/h, que es la de bodas).
 - La hora loca es "desde 890 €": el precio final hay que confirmarlo.
 - Pantallas: rango de 190–380 €, según el modelo.
